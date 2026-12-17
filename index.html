@@ -8,12 +8,13 @@
 <meta name="description" content="Apps for life and games for fun, built by Jonny Sadler.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light;--coral:#ff7a66;--ink:#1c1030;--mint:#c4e8d6;--leaf:#0e3b2c;--wine:#4b0f1a;--parch:#f6e7c8;--gold:#f0b84a}
+:root{color-scheme:light;--ground:#ff7a66;--ink:#1c1030;--life:#c4e8d6;--life-ink:#0e3b2c;--life-btn:#0e3b2c;--life-btn-ink:#fff;--games:#4b0f1a;--games-ink:#f6e7c8;--games-btn:#f0b84a;--games-btn-ink:#1c1030;--pubs:#1c1030;--pubs-ink:#f6e7c8;--accent:#f0b84a;--head:"Familjen Grotesk",system-ui,sans-serif;--text:"Familjen Grotesk",system-ui,sans-serif;--hw:700;--track:-.05em;--k:1}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--coral);color:var(--ink);font:400 17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1,h2,h3,.fork{font-weight:700;letter-spacing:-.03em;line-height:1}
+h1,h2,h3,.fork,.go{font-family:var(--head)}
+h1,h2,h3,.fork{font-weight:var(--hw);letter-spacing:calc(var(--track)*.6);line-height:1}
 img{display:block;width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -23,7 +24,7 @@ a{color:inherit}
 <body>
 <style>
 header{text-align:center;padding:clamp(40px,7vh,84px) 20px 24px}
-h1{font-size:clamp(52px,10vw,132px);letter-spacing:-.05em;line-height:.9}
+h1{font-size:calc(clamp(52px,10vw,132px)*var(--k));letter-spacing:var(--track);line-height:.9}
 header p{margin-top:20px;font-size:clamp(19px,2vw,23px);font-weight:500}
 header .bio{font-weight:400;max-width:54ch;margin:12px auto 0;font-size:17px;text-wrap:balance}
 .social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:12px}
@@ -32,13 +33,14 @@ header .bio{font-weight:400;max-width:54ch;margin:12px auto 0;font-size:17px;tex
 .split{display:block;width:100%;height:clamp(150px,27vh,270px)}
 .split path{vector-effect:non-scaling-stroke}
 .line{fill:none;stroke:var(--ink);stroke-width:8}
-.in{stroke:var(--coral)}
+.in{stroke:var(--ground)}
+.fl{fill:var(--life)}.fg{fill:var(--games)}
 .split{animation:grow 1s ease-out}
 @keyframes grow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.fork{display:grid;grid-template-columns:1fr 1fr;font-size:clamp(52px,9vw,120px);letter-spacing:-.05em}
+.fork{display:grid;grid-template-columns:1fr 1fr;font-size:calc(clamp(52px,9vw,120px)*var(--k));letter-spacing:var(--track)}
 .fork a{display:block;text-align:center;text-decoration:none;padding:14px 8px clamp(28px,4vw,52px)}
-.fork a:first-child{background:var(--mint);color:var(--leaf)}
-.fork a:last-child{background:var(--wine);color:var(--parch)}
+.fork a:first-child{background:var(--life);color:var(--life-ink)}
+.fork a:last-child{background:var(--games);color:var(--games-ink)}
 .fork a:hover{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
 </style>
 <header>
@@ -49,7 +51,7 @@ header .bio{font-weight:400;max-width:54ch;margin:12px auto 0;font-size:17px;tex
 <svg class="split" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
   <clipPath id="halves"><path d="M0 45C25 45 50 60 50 101H0ZM100 45C75 45 50 60 50 101H100Z"/></clipPath>
   <path class="line" d="M50 0C50 60 25 40 25 101M50 0C50 60 75 40 75 101"/>
-  <path d="M0 45C25 45 50 60 50 101H0Z" fill="#c4e8d6"/><path d="M100 45C75 45 50 60 50 101H100Z" fill="#4b0f1a"/>
+  <path d="M0 45C25 45 50 60 50 101H0Z" class="fl"/><path d="M100 45C75 45 50 60 50 101H100Z" class="fg"/>
   <path class="line in" clip-path="url(#halves)" d="M50 0C50 60 25 40 25 101M50 0C50 60 75 40 75 101"/>
 </svg>
 <nav class="fork" aria-label="Branches"><a href="#life">Life</a><a href="#games">Games</a></nav>
@@ -57,25 +59,25 @@ header .bio{font-weight:400;max-width:54ch;margin:12px auto 0;font-size:17px;tex
 <style>
 main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
 .branch{display:grid;grid-row:span 2;grid-template-rows:subgrid}
-#life{background:var(--mint);color:var(--leaf)}
-#games{background:var(--wine);color:var(--parch)}
+#life{background:var(--life);color:var(--life-ink)}
+#games{background:var(--games);color:var(--games-ink)}
 .branch h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .art{aspect-ratio:3/2;object-fit:cover}
 .body{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,15vw,236px);gap:clamp(20px,2.6vw,44px);padding:0 clamp(20px,3.4vw,60px) clamp(56px,7vw,104px)}
 .text{padding-top:clamp(24px,2.6vw,40px)}
-h3{font-size:clamp(32px,3.5vw,52px)}
+h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
 .sum{margin-top:12px;font-size:clamp(18px,1.5vw,21px);font-weight:500;line-height:1.35}
 .text p+p{margin-top:14px}
 .phone{margin-top:clamp(-150px,-8vw,-70px);border-radius:24px;border:6px solid var(--ink);align-self:start;position:relative;overflow:hidden;background:var(--ink)}
 .phone img{position:relative}
 .phone img+img{position:absolute;inset:0;width:100%;height:100%}
 .go{display:grid;place-items:center;width:clamp(112px,9.500vw,140px);aspect-ratio:1;margin-top:26px;border-radius:50%;font-size:clamp(24px,2vw,30px);font-weight:700;letter-spacing:-.03em;text-decoration:none}
-#life .go{background:var(--leaf);color:#fff}
-#games .go{background:var(--gold);color:var(--ink)}
+#life .go{background:var(--life-btn);color:var(--life-btn-ink)}
+#games .go{background:var(--games-btn);color:var(--games-btn-ink)}
 @media(max-width:1000px) and (min-width:761px){.body{grid-template-columns:1fr}.phone{order:-1;width:170px;margin-top:-80px}.text{padding-top:0}}
 @media(max-width:760px){
   main{display:block}.branch{display:block}
-  .branch h2{position:static;width:auto;height:auto;clip-path:none;padding:40px 20px 24px;font-size:52px;letter-spacing:-.05em}
+  .branch h2{position:static;width:auto;height:auto;clip-path:none;padding:40px 20px 24px;font-size:calc(52px*var(--k));letter-spacing:var(--track)}
   #life h2{display:none}
   .body{grid-template-columns:minmax(0,1fr) 34vw;gap:18px}
   .phone{border-width:4px;border-radius:18px;margin-top:-44px}
@@ -127,20 +129,22 @@ h3{font-size:clamp(32px,3.5vw,52px)}
 </main>
 
 <style>
-.pubs{background:var(--ink);color:var(--parch);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(24px,5vw,90px);padding:clamp(56px,7vw,104px) clamp(20px,3.4vw,60px)}
-.pubs h2{font-size:clamp(38px,4.4vw,64px);letter-spacing:-.05em}
-.pubs h2+p{margin-top:16px;max-width:32ch}
+.pubs{background:var(--pubs);color:var(--pubs-ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.600fr);gap:18px clamp(24px,4vw,64px);padding:clamp(32px,3.4vw,48px) clamp(20px,3.4vw,60px);font-size:15px;line-height:1.4}
+.pubs h2{font-size:calc(28px*var(--k))}
+.pubs h2+p{margin-top:8px}
 .pubs ul{list-style:none;margin:0;padding:0}
-.pubs li{display:grid;grid-template-columns:4.500em minmax(0,1fr);padding:0 0 26px}
-.pubs .yr{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
-.pubs a{font-size:19px;line-height:1.4;font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px}
-.pubs a .t{border-bottom:1px solid #f6e7c877}
-.pubs a:hover .t{border-bottom-color:var(--gold)}
-.pubs li p{margin-top:4px;opacity:.8}
-.pubs summary{display:inline-flex;align-items:center;min-height:48px;margin-bottom:22px;padding:0 24px;border:2px solid var(--gold);border-radius:99px;color:var(--gold);font-weight:700;cursor:pointer;list-style:none}
+.pubs li{display:grid;grid-template-columns:3em minmax(0,1fr);gap:0 10px;padding-bottom:11px}
+.pubs li div{display:grid;grid-template-columns:minmax(0,1.800fr) minmax(0,1fr);gap:0 28px}
+.pubs .yr{color:var(--accent);font-weight:700}
+.pubs a{font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px}
+.pubs a .t{border-bottom:1px solid color-mix(in srgb,currentColor 45%,transparent)}
+.pubs a:hover .t{border-bottom-color:var(--accent)}
+.pubs li p{opacity:.8}
+.pubs summary{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:700;cursor:pointer;list-style:none}
+.pubs summary:hover{text-decoration:underline;text-underline-offset:4px}
 .pubs summary::-webkit-details-marker{display:none}
 .pubs details[open] .more,.pubs details:not([open]) .less{display:none}
-@media(max-width:760px){.pubs{grid-template-columns:1fr}.pubs li{grid-template-columns:3.600em minmax(0,1fr)}}
+@media(max-width:760px){.pubs,.pubs li div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="pubs" id="publications">
   <div>
@@ -261,6 +265,8 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   addEventListener('scroll',wake,{passive:true});
   const watch=new ResizeObserver(measure); watch.observe(document.body);
   document.fonts.ready.then(measure);
+  document.fonts.addEventListener('loadingdone',measure);
+  addEventListener('restyle',measure);
 }
 </script>
 <script>
