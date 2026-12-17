@@ -141,5 +141,76 @@ footer p{max-width:60ch}
     <a href="https://buymeacoffee.com/jonnysadler">Buy me a coffee</a>
   </nav>
 </footer>
+
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;user-select:none}
+.w{display:inline-block;white-space:nowrap}
+.w i{display:inline-block;font-style:normal}
+.social .t{text-decoration:none;border-bottom:2px solid;line-height:1.25}
+.go:hover .t,.fork a:hover .t{box-shadow:0 2px}
+#hole{position:fixed;left:0;top:0;z-index:9;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle,#000 0 46%,#ffe9b8 50%,#f0b84a 55%,#ff7a6688 62%,#1c103000 71%)}
+</style>
+<div id="hole" aria-hidden="true"></div>
+<script>
+// Black hole cursor: letters near the pointer spiral into it, then fly home when it moves away.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const REACH=85, LET_GO=110, IN=420, OUT=620; // pixels, pixels, ms, ms
+  const hole=document.getElementById('hole'), letters=[], busy=new Set();
+  const mouse={x:0,y:0,on:false}; let last=0, frame=0, size=1;
+
+  // Split text into letters, keeping an untouched copy for screen readers
+  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.trim()&&n.parentElement.closest('header,.fork,main,footer')&&!n.parentElement.closest('style,script')?1:2});
+  const texts=[]; while(walk.nextNode())texts.push(walk.currentNode);
+  for(const n of texts){
+    const sr=document.createElement('span'), t=document.createElement('span'), str=n.data.trim();
+    sr.className='sr'; sr.textContent=str; t.className='t'; t.ariaHidden='true';
+    str.split(/\s+/).forEach((word,k)=>{
+      if(k)t.append(' ');
+      const w=document.createElement('span'); w.className='w';
+      for(const c of word){const el=document.createElement('i'); el.textContent=c; w.append(el); letters.push({el,x:0,y:0,p:0,held:false,ax:0,ay:0,spin:1.6+Math.random()*1.6})}
+      t.append(w);
+    });
+    n.replaceWith(sr,t);
+  }
+
+  const measure=()=>{
+    for(const l of busy)l.el.style.transform='';
+    for(const l of letters){const r=l.el.getBoundingClientRect(); l.x=r.left+r.width/2+scrollX; l.y=r.top+r.height/2+scrollY; l.seen=r.width>0}
+    wake();
+  };
+  const wake=()=>{if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}};
+
+  function tick(now){
+    const dt=Math.min(40,now-last); last=now;
+    const mx=mouse.x+scrollX, my=mouse.y+scrollY; let eaten=0;
+    for(const l of letters){
+      const d=mouse.on&&l.seen?Math.hypot(l.x-mx,l.y-my):1e9;
+      if(d<REACH){l.held=true;busy.add(l)} else if(d>LET_GO)l.held=false;
+    }
+    for(const l of busy){
+      if(l.held){l.ax=mx;l.ay=my;l.p=Math.min(1,l.p+dt/IN);eaten+=l.p} else l.p=Math.max(0,l.p-dt/OUT);
+      if(!l.p){l.el.style.transform=l.el.style.opacity='';busy.delete(l);continue}
+      const e=l.held?l.p*l.p:l.p*l.p*(3-2*l.p), a=e*l.spin, r=1-e, dx=l.x-l.ax, dy=l.y-l.ay;
+      const x=l.ax+(dx*Math.cos(a)-dy*Math.sin(a))*r-l.x, y=l.ay+(dx*Math.sin(a)+dy*Math.cos(a))*r-l.y;
+      l.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(a*1.5).toFixed(2)}rad) scale(${Math.max(0,1-e).toFixed(3)})`;
+      l.el.style.opacity=e>.97?0:1;
+    }
+    const want=1+Math.min(.7,eaten/60); size+=(want-size)*Math.min(1,dt/120); // it swells as it feeds
+    hole.style.opacity=mouse.on?1:0;
+    hole.style.transform=`translate(${mouse.x}px,${mouse.y}px) scale(${size.toFixed(3)})`;
+    frame=busy.size||Math.abs(want-size)>.004?requestAnimationFrame(tick):0;
+  }
+
+  const move=(x,y)=>{mouse.x=x;mouse.y=y;mouse.on=true;wake()}, leave=()=>{mouse.on=false;wake()};
+  addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e.clientX,e.clientY)});
+  document.documentElement.addEventListener('pointerleave',leave);
+  addEventListener('blur',leave);
+  for(const k of['touchstart','touchmove'])addEventListener(k,e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  for(const k of['touchend','touchcancel'])addEventListener(k,leave);
+  addEventListener('scroll',wake,{passive:true});
+  const watch=new ResizeObserver(measure); watch.observe(document.body);
+  document.fonts.ready.then(measure);
+}
+</script>
 </body>
 </html>
