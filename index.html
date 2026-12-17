@@ -71,10 +71,9 @@ h3{font-size:clamp(32px,3.5vw,52px)}
 .sum{margin-top:12px;font-size:clamp(18px,1.5vw,21px);font-weight:500;line-height:1.35}
 .text p+p{margin-top:14px}
 .phone{margin-top:clamp(-150px,-8vw,-70px);border-radius:24px;border:6px solid var(--ink);align-self:start}
-.go{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none}
+.go{display:grid;place-items:center;width:clamp(112px,9.500vw,140px);aspect-ratio:1;margin-top:26px;border-radius:50%;font-size:clamp(24px,2vw,30px);font-weight:700;letter-spacing:-.03em;text-decoration:none}
 #life .go{background:var(--leaf);color:#fff}
 #games .go{background:var(--gold);color:var(--ink)}
-.go:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 @media(max-width:1000px) and (min-width:761px){.body{grid-template-columns:1fr}.phone{order:-1;width:170px;margin-top:-80px}.text{padding-top:0}}
 @media(max-width:760px){
   main{display:block}.branch{display:block}
@@ -93,7 +92,7 @@ h3{font-size:clamp(32px,3.5vw,52px)}
         <h3>Brighton Weekend</h3>
         <p class="sum">What’s on in Brighton and Hove, and who’s coming.</p>
         <p>Gigs, comedy, club nights, festivals and theatre from venues across the city. Mark what you fancy, see what your friends are up for, and book tickets from the app.</p>
-        <a class="go" href="https://brightonweekend.co.uk">See what’s on</a>
+        <a class="go" href="https://brightonweekend.co.uk" aria-label="Open Brighton Weekend">Open</a>
       </div><img class="phone" src="img/bw-app.jpg" alt="Brighton Weekend listing this week’s events" width="560" height="1212"></div>
     </article>
     <article>
@@ -102,7 +101,7 @@ h3{font-size:clamp(32px,3.5vw,52px)}
         <h3>Small Steps</h3>
         <p class="sum">Stretching and meditation in five to ten minutes.</p>
         <p>Pick a part of the body and a length, and it builds the routine. There are warm-ups for runners, breathing sessions, and side quests to try out in the real world.</p>
-        <a class="go" href="https://brightonspindoctor.github.io/SmallSteps/">Open Small Steps</a>
+        <a class="go" href="https://brightonspindoctor.github.io/SmallSteps/" aria-label="Open Small Steps">Open</a>
       </div><img class="phone" src="img/ss-app.jpg" alt="Small Steps home screen with stretching and meditation buttons" width="560" height="1212"></div>
     </article>
   </section>
@@ -114,7 +113,7 @@ h3{font-size:clamp(32px,3.5vw,52px)}
         <h3>Crown &amp; Chaos</h3>
         <p class="sum">Heroes of folklore battle it out in a trading card game.</p>
         <p>A card battler with dozens of heroes, from St George to Baba Yaga. Protect your Crown and take theirs. Cards are earned by playing.</p>
-        <a class="go" href="https://brightonspindoctor.github.io/crown-and-chaos/">Play Crown &amp; Chaos</a>
+        <a class="go" href="https://brightonspindoctor.github.io/crown-and-chaos/" aria-label="Play Crown &amp; Chaos">Play</a>
       </div><img class="phone" src="img/cc-app.jpg" alt="A Crown &amp; Chaos battle between St George and the Dragon" width="560" height="1212"></div>
     </article>
     <article>
@@ -123,7 +122,7 @@ h3{font-size:clamp(32px,3.5vw,52px)}
         <h3>Tycoon</h3>
         <p class="sum">Industry. Influence. Plausible deniability.</p>
         <p>A satirical solo deckbuilder. Run an oil company from the 1860s to today, stay in charge, and skim what you dare into your own fortune. Corruption pays, but can you defeat the truth?</p>
-        <a class="go" href="https://brightonspindoctor.github.io/Tycoon/">Play Tycoon</a>
+        <a class="go" href="https://brightonspindoctor.github.io/Tycoon/" aria-label="Play Tycoon">Play</a>
       </div><img class="phone" src="img/ty-app.jpg" alt="Tycoon’s first fight, against the Squatter" width="560" height="1212"></div>
     </article>
   </section>
@@ -147,7 +146,7 @@ footer p{max-width:60ch}
 .w{display:inline-block;white-space:nowrap}
 .w i{display:inline-block;font-style:normal}
 .social .t{text-decoration:none;border-bottom:2px solid;line-height:1.25}
-.go:hover .t,.fork a:hover .t{box-shadow:0 2px}
+.fork a:hover .t{box-shadow:0 2px}
 #hole{position:fixed;left:0;top:0;z-index:9;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle,#000 0 46%,#ffe9b8 50%,#f0b84a 55%,#ff7a6688 62%,#1c103000 71%)}
 </style>
 <div id="hole" aria-hidden="true"></div>
@@ -155,7 +154,9 @@ footer p{max-width:60ch}
 // Black hole cursor: letters near the pointer spiral into it, then fly home when it moves away.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const REACH=85, LET_GO=110, IN=420, OUT=620; // pixels, pixels, ms, ms
+  const PULL=190, TUG=20; // how far away the round buttons feel it, and how far they move
   const hole=document.getElementById('hole'), letters=[], busy=new Set();
+  const orbs=[...document.querySelectorAll('.go')].map(el=>({el,x:0,y:0,tx:0,ty:0}));
   const mouse={x:0,y:0,on:false}; let last=0, frame=0, size=1;
 
   // Split text into letters, keeping an untouched copy for screen readers
@@ -167,7 +168,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     str.split(/\s+/).forEach((word,k)=>{
       if(k)t.append(' ');
       const w=document.createElement('span'); w.className='w';
-      for(const c of word){const el=document.createElement('i'); el.textContent=c; w.append(el); letters.push({el,x:0,y:0,p:0,held:false,ax:0,ay:0,spin:1.6+Math.random()*1.6})}
+      for(const c of word){const el=document.createElement('i'); el.textContent=c; w.append(el); letters.push({el,orb:orbs.find(o=>o.el.contains(n)),x:0,y:0,p:0,held:false,ax:0,ay:0,spin:1.6+Math.random()*1.6})}
       t.append(w);
     });
     n.replaceWith(sr,t);
@@ -175,6 +176,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 
   const measure=()=>{
     for(const l of busy)l.el.style.transform='';
+    for(const o of orbs){o.el.style.transform='';const r=o.el.getBoundingClientRect();o.x=r.left+r.width/2+scrollX;o.y=r.top+r.height/2+scrollY}
     for(const l of letters){const r=l.el.getBoundingClientRect(); l.x=r.left+r.width/2+scrollX; l.y=r.top+r.height/2+scrollY; l.seen=r.width>0}
     wake();
   };
@@ -182,7 +184,14 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 
   function tick(now){
     const dt=Math.min(40,now-last); last=now;
-    const mx=mouse.x+scrollX, my=mouse.y+scrollY; let eaten=0;
+    const mx=mouse.x+scrollX, my=mouse.y+scrollY; let eaten=0, drifting=false;
+    for(const o of orbs){
+      const dx=mx-o.x, dy=my-o.y, d=Math.hypot(dx,dy)||1, near=mouse.on?Math.max(0,1-d/PULL):0;
+      const pull=Math.min(d,TUG*Math.sqrt(near)), k=Math.min(1,dt/110), gx=dx/d*pull-o.tx, gy=dy/d*pull-o.ty;
+      o.tx+=gx*k; o.ty+=gy*k;
+      if(Math.abs(gx)+Math.abs(gy)>.1)drifting=true;
+      o.el.style.transform=Math.abs(o.tx)+Math.abs(o.ty)>.1?`translate(${o.tx.toFixed(1)}px,${o.ty.toFixed(1)}px)`:'';
+    }
     for(const l of letters){
       const d=mouse.on&&l.seen?Math.hypot(l.x-mx,l.y-my):1e9;
       if(d<REACH){l.held=true;busy.add(l)} else if(d>LET_GO)l.held=false;
@@ -192,13 +201,14 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
       if(!l.p){l.el.style.transform=l.el.style.opacity='';busy.delete(l);continue}
       const e=l.held?l.p*l.p:l.p*l.p*(3-2*l.p), a=e*l.spin, r=1-e, dx=l.x-l.ax, dy=l.y-l.ay;
       const x=l.ax+(dx*Math.cos(a)-dy*Math.sin(a))*r-l.x, y=l.ay+(dx*Math.sin(a)+dy*Math.cos(a))*r-l.y;
-      l.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(a*1.5).toFixed(2)}rad) scale(${Math.max(0,1-e).toFixed(3)})`;
+      const ox=l.orb?l.orb.tx*e:0, oy=l.orb?l.orb.ty*e:0; // the button itself has moved too
+      l.el.style.transform=`translate(${(x-ox).toFixed(1)}px,${(y-oy).toFixed(1)}px) rotate(${(a*1.5).toFixed(2)}rad) scale(${Math.max(0,1-e).toFixed(3)})`;
       l.el.style.opacity=e>.97?0:1;
     }
     const want=1+Math.min(.7,eaten/60); size+=(want-size)*Math.min(1,dt/120); // it swells as it feeds
     hole.style.opacity=mouse.on?1:0;
     hole.style.transform=`translate(${mouse.x}px,${mouse.y}px) scale(${size.toFixed(3)})`;
-    frame=busy.size||Math.abs(want-size)>.004?requestAnimationFrame(tick):0;
+    frame=busy.size||drifting||Math.abs(want-size)>.004?requestAnimationFrame(tick):0;
   }
 
   const move=(x,y)=>{mouse.x=x;mouse.y=y;mouse.on=true;wake()}, leave=()=>{mouse.on=false;wake()};
