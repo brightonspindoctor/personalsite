@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jonny Sadler</title>
-<meta name="claude:search" content="Personal website of Jonny Sadler showing things he has built. The page forks into two branches: Life, with the apps Brighton Weekend and Small Steps, and Games, with Crown &amp; Chaos and Tycoon. Each has artwork, a screenshot, a short description and a link to open it. A publications list follows. A portfolio in coral, mint and oxblood.">
+<meta name="claude:search" content="Personal website of Jonny Sadler showing things he has built. The page forks into two branches: Life, with the apps Brighton Weekend and Small Steps, and Games, with Crown &amp; Chaos and Tycoon. Each has artwork, a screenshot, a short description and a link to open it. A publications list follows. A portfolio in black, white and bright blue with handwritten headings.">
 <meta name="description" content="Apps for life and games for fun, built by Jonny Sadler.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Sacramento&display=swap">
 <style>
-:root{color-scheme:light;--ground:#ff7a66;--ink:#1c1030;--life:#c4e8d6;--life-ink:#0e3b2c;--life-btn:#0e3b2c;--life-btn-ink:#fff;--games:#4b0f1a;--games-ink:#f6e7c8;--games-btn:#f0b84a;--games-btn-ink:#1c1030;--pubs:#1c1030;--pubs-ink:#f6e7c8;--accent:#f0b84a;--head:"Familjen Grotesk",system-ui,sans-serif;--text:"Familjen Grotesk",system-ui,sans-serif;--hw:700;--track:-.05em;--k:1}
+:root{color-scheme:light;--ground:#fff;--ink:#000;--life:#fff;--life-ink:#000;--life-btn:#1437ff;--life-btn-ink:#fff;--games:#000;--games-ink:#fff;--games-btn:#1437ff;--games-btn-ink:#fff;--pubs:#1437ff;--pubs-ink:#fff;--accent:#fff;--head:Sacramento,cursive;--text:Archivo,system-ui,sans-serif;--hw:400;--track:0em;--k:1.220}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,.fork,.go{font-family:var(--head)}
-h1,h2,h3,.fork{font-weight:var(--hw);letter-spacing:calc(var(--track)*.6);line-height:1}
+h1,h2,h3,.fork{font-weight:var(--hw);letter-spacing:calc(var(--track)*.6);line-height:1.18}
+h1,h2,h3,.fork,.go{-webkit-text-stroke:.018em currentColor} /* thickens the fine pen strokes a touch */
 img{display:block;width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -24,7 +25,7 @@ a{color:inherit}
 <body>
 <style>
 header{text-align:center;padding:clamp(40px,7vh,84px) 20px 24px}
-h1{font-size:calc(clamp(52px,10vw,132px)*var(--k));letter-spacing:var(--track);line-height:.9}
+h1{font-size:calc(clamp(52px,10vw,132px)*var(--k));letter-spacing:var(--track);line-height:1.3}
 header p{margin-top:20px;font-size:clamp(19px,2vw,23px);font-weight:500}
 header .bio{font-weight:400;max-width:54ch;margin:12px auto 0;font-size:17px;text-wrap:balance}
 .social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:12px}
@@ -33,7 +34,7 @@ header .bio{font-weight:400;max-width:54ch;margin:12px auto 0;font-size:17px;tex
 .split{display:block;width:100%;height:clamp(150px,27vh,270px)}
 .split path{vector-effect:non-scaling-stroke}
 .line{fill:none;stroke:var(--ink);stroke-width:8}
-.in{stroke:var(--ground)}
+.in{stroke:#1437ff}
 .fl{fill:var(--life)}.fg{fill:var(--games)}
 .split{animation:grow 1s ease-out}
 @keyframes grow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
@@ -71,7 +72,7 @@ h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
 .phone{margin-top:clamp(-150px,-8vw,-70px);border-radius:24px;border:6px solid var(--ink);align-self:start;position:relative;overflow:hidden;background:var(--ink)}
 .phone img{position:relative}
 .phone img+img{position:absolute;inset:0;width:100%;height:100%}
-.go{display:grid;place-items:center;width:clamp(112px,9.500vw,140px);aspect-ratio:1;margin-top:26px;border-radius:50%;font-size:clamp(24px,2vw,30px);font-weight:700;letter-spacing:-.03em;text-decoration:none}
+.go{display:grid;place-items:center;width:clamp(112px,9.500vw,140px);aspect-ratio:1;margin-top:26px;border-radius:50%;font-size:clamp(34px,2.600vw,40px);font-weight:400;text-decoration:none}
 #life .go{background:var(--life-btn);color:var(--life-btn-ink)}
 #games .go{background:var(--games-btn);color:var(--games-btn-ink)}
 @media(max-width:1000px) and (min-width:761px){.body{grid-template-columns:1fr}.phone{order:-1;width:170px;margin-top:-80px}.text{padding-top:0}}
@@ -82,6 +83,7 @@ h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
   .body{grid-template-columns:minmax(0,1fr) 34vw;gap:18px}
   .phone{border-width:4px;border-radius:18px;margin-top:-44px}
 }
+#games .phone{border-color:#333}
 </style>
 <main>
   <section class="branch" id="life">
