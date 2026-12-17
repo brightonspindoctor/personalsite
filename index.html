@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jonny Sadler</title>
+<meta name="claude:search" content="Personal website of Jonny Sadler showing things he has built. The page forks into two branches: Life, with the apps Brighton Weekend and Small Steps, and Games, with Crown &amp; Chaos and Tycoon. Each has artwork, a screenshot, a short description and a link to open it. A portfolio in coral, mint and oxblood.">
+<meta name="description" content="Apps for life and games for fun, built by Jonny Sadler.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--coral:#ff7a66;--ink:#1c1030;--mint:#c4e8d6;--leaf:#0e3b2c;--wine:#4b0f1a;--parch:#f6e7c8;--gold:#f0b84a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--coral);color:var(--ink);font:400 17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.fork{font-weight:700;letter-spacing:-.03em;line-height:1}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;padding:clamp(40px,7vh,84px) 20px 24px}
+h1{font-size:clamp(52px,10vw,132px);letter-spacing:-.05em;line-height:.9}
+header p{margin-top:20px;font-size:clamp(19px,2vw,23px);font-weight:500}
+header .bio{font-weight:400;max-width:54ch;margin:12px auto 0;font-size:17px;text-wrap:balance}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:12px}
+.social a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.social svg{width:22px;height:22px;fill:currentColor}
+.split{display:block;width:100%;height:clamp(150px,27vh,270px)}
+.split path{vector-effect:non-scaling-stroke}
+.line{fill:none;stroke:var(--ink);stroke-width:8}
+.in{stroke:var(--coral)}
+.split{animation:grow 1s ease-out}
+@keyframes grow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.fork{display:grid;grid-template-columns:1fr 1fr;font-size:clamp(52px,9vw,120px);letter-spacing:-.05em}
+.fork a{display:block;text-align:center;text-decoration:none;padding:14px 8px clamp(28px,4vw,52px)}
+.fork a:first-child{background:var(--mint);color:var(--leaf)}
+.fork a:last-child{background:var(--wine);color:var(--parch)}
+.fork a:hover{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
+</style>
+<header>
+  <h1>Jonny Sadler</h1>
+  <p>I build apps for life and games for fun.</p>
+  <p class="bio">I used to be an NHS doctor and now I work in health tech. I live in Brighton and make these in my spare time.</p>
+  <nav class="social" aria-label="Social links">
+    <a href="https://www.instagram.com/brightonspindoctor/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zm0 2.200A3.800 3.800 0 0 0 3.200 7v10A3.800 3.800 0 0 0 7 20.800h10a3.800 3.800 0 0 0 3.800-3.800V7A3.800 3.800 0 0 0 17 3.200zm5 3.200a5.600 5.600 0 1 1 0 11.200 5.600 5.600 0 0 1 0-11.200zm0 2.200a3.400 3.400 0 1 0 0 6.800 3.400 3.400 0 0 0 0-6.800zM18 4.700a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600z"/></svg>Instagram</a>
+    <a href="https://www.linkedin.com/in/jonathan-sadler-2a0107136/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h4.5v14H2zM4.2 1.6a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2zM9.300 8h4.300v2c.8-1.400 2.300-2.400 4.400-2.400 4 0 5 2.600 5 6.200V22h-4.500v-7.400c0-1.800-.3-3.200-2.200-3.200s-2.500 1.400-2.500 3.200V22H9.300z"/></svg>LinkedIn</a>
+  </nav>
+</header>
+<svg class="split" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <clipPath id="halves"><path d="M0 45C25 45 50 60 50 101H0ZM100 45C75 45 50 60 50 101H100Z"/></clipPath>
+  <path class="line" d="M50 0C50 60 25 40 25 101M50 0C50 60 75 40 75 101"/>
+  <path d="M0 45C25 45 50 60 50 101H0Z" fill="#c4e8d6"/><path d="M100 45C75 45 50 60 50 101H100Z" fill="#4b0f1a"/>
+  <path class="line in" clip-path="url(#halves)" d="M50 0C50 60 25 40 25 101M50 0C50 60 75 40 75 101"/>
+</svg>
+<nav class="fork" aria-label="Branches"><a href="#life">Life</a><a href="#games">Games</a></nav>
+
+<style>
+main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+.branch{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+#life{background:var(--mint);color:var(--leaf)}
+#games{background:var(--wine);color:var(--parch)}
+.branch h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.art{aspect-ratio:3/2;object-fit:cover}
+.body{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,15vw,236px);gap:clamp(20px,2.6vw,44px);padding:0 clamp(20px,3.4vw,60px) clamp(56px,7vw,104px)}
+.text{padding-top:clamp(24px,2.6vw,40px)}
+h3{font-size:clamp(32px,3.5vw,52px)}
+.sum{margin-top:12px;font-size:clamp(18px,1.5vw,21px);font-weight:500;line-height:1.35}
+.text p+p{margin-top:14px}
+.phone{margin-top:clamp(-150px,-8vw,-70px);border-radius:24px;border:6px solid var(--ink);align-self:start}
+.go{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none}
+#life .go{background:var(--leaf);color:#fff}
+#games .go{background:var(--gold);color:var(--ink)}
+.go:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+@media(max-width:1000px) and (min-width:761px){.body{grid-template-columns:1fr}.phone{order:-1;width:170px;margin-top:-80px}.text{padding-top:0}}
+@media(max-width:760px){
+  main{display:block}.branch{display:block}
+  .branch h2{position:static;width:auto;height:auto;clip-path:none;padding:40px 20px 24px;font-size:52px;letter-spacing:-.05em}
+  #life h2{display:none}
+  .body{grid-template-columns:minmax(0,1fr) 34vw;gap:18px}
+  .phone{border-width:4px;border-radius:18px;margin-top:-44px}
+}
+</style>
+<main>
+  <section class="branch" id="life">
+    <h2>Life</h2>
+    <article>
+      <img class="art" src="img/bw-art.jpg" alt="Brighton pier at sunset with a mirrorball for a sun" width="1024" height="683">
+      <div class="body"><div class="text">
+        <h3>Brighton Weekend</h3>
+        <p class="sum">What’s on in Brighton and Hove, and who’s coming.</p>
+        <p>Gigs, comedy, club nights, festivals and theatre from venues across the city. Mark what you fancy, see what your friends are up for, and book tickets from the app.</p>
+        <a class="go" href="https://brightonweekend.co.uk">See what’s on</a>
+      </div><img class="phone" src="img/bw-app.jpg" alt="Brighton Weekend listing this week’s events" width="560" height="1212"></div>
+    </article>
+    <article>
+      <img class="art" src="img/ss-art.jpg" alt="Pixel-art forest with sunlight falling through the trees" width="1024" height="683">
+      <div class="body"><div class="text">
+        <h3>Small Steps</h3>
+        <p class="sum">Stretching and meditation in five to ten minutes.</p>
+        <p>Pick a part of the body and a length, and it builds the routine. There are warm-ups for runners, breathing sessions, and side quests to try out in the real world.</p>
+        <a class="go" href="https://brightonspindoctor.github.io/SmallSteps/">Open Small Steps</a>
+      </div><img class="phone" src="img/ss-app.jpg" alt="Small Steps home screen with stretching and meditation buttons" width="560" height="1212"></div>
+    </article>
+  </section>
+  <section class="branch" id="games">
+    <h2>Games</h2>
+    <article>
+      <img class="art" src="img/cc-art.jpg" alt="Red Riding Hood in a misty wood, a castle behind her" width="1024" height="683">
+      <div class="body"><div class="text">
+        <h3>Crown &amp; Chaos</h3>
+        <p class="sum">Heroes of folklore battle it out in a trading card game.</p>
+        <p>A card battler with dozens of heroes, from St George to Baba Yaga. Protect your Crown and take theirs. Cards are earned by playing.</p>
+        <a class="go" href="https://brightonspindoctor.github.io/crown-and-chaos/">Play Crown &amp; Chaos</a>
+      </div><img class="phone" src="img/cc-app.jpg" alt="A Crown &amp; Chaos battle between St George and the Dragon" width="560" height="1212"></div>
+    </article>
+    <article>
+      <img class="art" src="img/ty-art.jpg" alt="Engraved globe ringed by an oil derrick, a fishing boat and medicine bottles" width="1048" height="699">
+      <div class="body"><div class="text">
+        <h3>Tycoon</h3>
+        <p class="sum">Industry. Influence. Plausible deniability.</p>
+        <p>A satirical solo deckbuilder. Run an oil company from the 1860s to today, stay in charge, and skim what you dare into your own fortune. Corruption pays, but can you defeat the truth?</p>
+        <a class="go" href="https://brightonspindoctor.github.io/Tycoon/">Play Tycoon</a>
+      </div><img class="phone" src="img/ty-app.jpg" alt="Tycoon’s first fight, against the Squatter" width="560" height="1212"></div>
+    </article>
+  </section>
+</main>
+
+<style>
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding:40px clamp(20px,3.4vw,60px) 48px}
+footer p{max-width:60ch}
+</style>
+<footer>
+  <p>All four are free and run in your browser. You can add any of them to your phone’s home screen.</p>
+  <nav class="social" aria-label="More links" style="margin:0">
+    <a href="https://www.instagram.com/brightonspindoctor/">Instagram</a>
+    <a href="https://www.linkedin.com/in/jonathan-sadler-2a0107136/">LinkedIn</a>
+    <a href="https://buymeacoffee.com/jonnysadler">Buy me a coffee</a>
+  </nav>
+</footer>
+</body>
+</html>
