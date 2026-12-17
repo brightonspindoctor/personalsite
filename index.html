@@ -70,7 +70,9 @@ main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
 h3{font-size:clamp(32px,3.5vw,52px)}
 .sum{margin-top:12px;font-size:clamp(18px,1.5vw,21px);font-weight:500;line-height:1.35}
 .text p+p{margin-top:14px}
-.phone{margin-top:clamp(-150px,-8vw,-70px);border-radius:24px;border:6px solid var(--ink);align-self:start}
+.phone{margin-top:clamp(-150px,-8vw,-70px);border-radius:24px;border:6px solid var(--ink);align-self:start;position:relative;overflow:hidden;background:var(--ink)}
+.phone img{position:relative}
+.phone img+img{position:absolute;inset:0;width:100%;height:100%}
 .go{display:grid;place-items:center;width:clamp(112px,9.500vw,140px);aspect-ratio:1;margin-top:26px;border-radius:50%;font-size:clamp(24px,2vw,30px);font-weight:700;letter-spacing:-.03em;text-decoration:none}
 #life .go{background:var(--leaf);color:#fff}
 #games .go{background:var(--gold);color:var(--ink)}
@@ -93,7 +95,7 @@ h3{font-size:clamp(32px,3.5vw,52px)}
         <p class="sum">What’s on in Brighton and Hove, and who’s coming.</p>
         <p>Gigs, comedy, club nights, festivals and theatre from venues across the city. Mark what you fancy, see what your friends are up for, and book tickets from the app.</p>
         <a class="go" href="https://brightonweekend.co.uk" aria-label="Open Brighton Weekend">Open</a>
-      </div><img class="phone" src="img/bw-app.jpg" alt="Brighton Weekend’s festivals page, with headliners and ticket links" width="560" height="1212"></div>
+      </div><div class="phone" data-shots="bw"><img src="img/bw-app.jpg" alt="Brighton Weekend’s festivals page, with headliners and ticket links" width="560" height="1212"></div></div>
     </article>
     <article>
       <img class="art" src="img/ss-art.jpg" alt="Pixel-art forest with sunlight falling through the trees" width="1024" height="683">
@@ -102,7 +104,7 @@ h3{font-size:clamp(32px,3.5vw,52px)}
         <p class="sum">Stretching and meditation in five to ten minutes.</p>
         <p>Pick a part of the body and a length, and it builds the routine. There are warm-ups for runners, breathing sessions, and side quests to try out in the real world.</p>
         <a class="go" href="https://brightonspindoctor.github.io/SmallSteps/" aria-label="Open Small Steps">Open</a>
-      </div><img class="phone" src="img/ss-app.jpg" alt="Small Steps at sunset, with a week of sessions ticked off" width="560" height="1212"></div>
+      </div><div class="phone" data-shots="ss"><img src="img/ss-app.jpg" alt="Small Steps at sunset, with a week of sessions ticked off" width="560" height="1212"></div></div>
     </article>
   </section>
   <section class="branch" id="games">
@@ -114,7 +116,7 @@ h3{font-size:clamp(32px,3.5vw,52px)}
         <p class="sum">Heroes of folklore battle it out in a trading card game.</p>
         <p>A card battler with dozens of heroes, from St George to Baba Yaga. Protect your Crown and take theirs. Cards are earned by playing.</p>
         <a class="go" href="https://brightonspindoctor.github.io/crown-and-chaos/" aria-label="Play Crown &amp; Chaos">Play</a>
-      </div><img class="phone" src="img/cc-app.jpg" alt="The St George card in Crown &amp; Chaos, illustrated with Raphael’s painting" width="560" height="1212"></div>
+      </div><div class="phone" data-shots="cc"><img src="img/cc-app.jpg" alt="The St George card in Crown &amp; Chaos, illustrated with Raphael’s painting" width="560" height="1212"></div></div>
     </article>
     <article>
       <img class="art" src="img/ty-art.jpg" alt="Engraved globe ringed by an oil derrick, a fishing boat and medicine bottles" width="1048" height="699">
@@ -123,7 +125,7 @@ h3{font-size:clamp(32px,3.5vw,52px)}
         <p class="sum">Industry. Influence. Plausible deniability.</p>
         <p>A satirical solo deckbuilder. Run an oil company from the 1860s to today, stay in charge, and skim what you dare into your own fortune. Corruption pays, but can you defeat the truth?</p>
         <a class="go" href="https://brightonspindoctor.github.io/Tycoon/" aria-label="Play Tycoon">Play</a>
-      </div><img class="phone" src="img/ty-app.jpg" alt="Tycoon in 1976, with five oil rigs and a spill to cover up" width="560" height="1212"></div>
+      </div><div class="phone" data-shots="ty"><img src="img/ty-app.jpg" alt="Tycoon in 1976, with five oil rigs and a spill to cover up" width="560" height="1212"></div></div>
     </article>
   </section>
 </main>
@@ -220,6 +222,41 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   addEventListener('scroll',wake,{passive:true});
   const watch=new ResizeObserver(measure); watch.observe(document.body);
   document.fonts.ready.then(measure);
+}
+</script>
+<script>
+// Phone screens flick through a few shots: on hover with a mouse, or once through when scrolled into view on a touch screen.
+{
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, mouse=matchMedia('(hover:hover)').matches;
+  const FIRST=350, EVERY=1500, SLIDE=340; // ms
+  for(const phone of document.querySelectorAll('.phone')){
+    const key=phone.dataset.shots, card=phone.closest('article'), shots=[phone.firstElementChild];
+    let at=0, timer=0, loading;
+    // The extra shots are only downloaded when they are first needed
+    const load=()=>loading??=Promise.all([2,3,4].map(n=>{const im=new Image(); im.src=`img/${key}-app${n}.jpg`; im.alt=''; return im.decode().then(()=>im,()=>null)}))
+      .then(list=>{for(const im of list)if(im){im.style.visibility='hidden';phone.append(im);shots.push(im)}});
+    const show=n=>{
+      if(n===at||!shots[n])return;
+      const old=shots[at], next=shots[n]; at=n;
+      shots.forEach(s=>{s.style.zIndex=s===next?2:s===old?1:0; s.style.visibility=s===next||s===old?'visible':'hidden'; s.getAnimations().forEach(a=>a.cancel())});
+      if(calm)return;
+      const t={duration:SLIDE,easing:'cubic-bezier(.3,.8,.3,1)'};
+      next.animate([{transform:'translateX(100%)'},{transform:'none'}],t); old.animate([{transform:'none'},{transform:'translateX(-35%)'}],t);
+    };
+    let run=0;
+    const stop=()=>{run++;clearTimeout(timer);show(0)};
+    const start=async once=>{
+      const me=++run; clearTimeout(timer); await load(); if(me!==run)return;
+      const step=()=>{const n=(at+1)%shots.length; show(n); if(!(once&&n===0))timer=setTimeout(step,EVERY)};
+      timer=setTimeout(step,FIRST);
+    };
+    if(mouse){
+      card.addEventListener('pointerenter',()=>start(false)); card.addEventListener('pointerleave',stop);
+      card.addEventListener('focusin',()=>start(false)); card.addEventListener('focusout',stop);
+    }else if(!calm){
+      const seen=new IntersectionObserver(([e])=>e.isIntersecting?start(true):stop(),{threshold:.7}); seen.observe(phone);
+    }
+  }
 }
 </script>
 </body>
