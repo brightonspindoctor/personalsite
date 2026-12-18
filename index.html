@@ -432,8 +432,9 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
   let qs=[], at=0, score=0;
   const start=()=>{
+    // four random questions, then the PhD thesis question always last
     const pick=shuffle(OTHERS).slice(0,4).concat([shuffle(THESIS)[0]]);
-    qs=shuffle(pick).map(([q,right,wrong])=>({q,right,opts:shuffle([right,...wrong])}));
+    qs=pick.map(([q,right,wrong])=>({q,right,opts:shuffle([right,...wrong])}));
     at=0; score=0; show();
   };
   const show=()=>{
