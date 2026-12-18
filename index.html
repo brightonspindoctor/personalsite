@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jonny Sadler</title>
-<meta name="claude:search" content="Personal website of Jonny Sadler showing things he has built. The page forks into two branches: Life, with the apps Brighton Weekend and Small Steps, and Games, with Crown &amp; Chaos and Tycoon. Each has artwork, a screenshot, a short description and a link to open it. A publications list follows. A portfolio in black, white and bright blue with handwritten headings.">
+<meta name="claude:search" content="Personal website of Jonny Sadler showing things he has built. The page forks into two branches: Life, with the apps Brighton Weekend and Small Steps, and Games, with Crown &amp; Chaos and Tycoon. Each has artwork, a screenshot, a short description and a link to open it. A publications list and a short five-question quiz about the page follow. A portfolio in black, white and bright blue with handwritten headings.">
 <link rel="artifact-thumbnail" href="img/share.png">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -85,7 +85,10 @@ h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
 .phone{margin-top:clamp(-150px,-8vw,-70px);border-radius:24px;border:6px solid var(--ink);align-self:start;position:relative;overflow:hidden;background:var(--ink)}
 .phone img{position:relative}
 .phone img+img{position:absolute;inset:0;width:100%;height:100%}
-.go{display:grid;place-items:center;width:clamp(112px,9.500vw,140px);aspect-ratio:1;margin-top:26px;border-radius:50%;font-size:clamp(34px,2.600vw,40px);font-weight:400;text-decoration:none}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px}
+.add{min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 16px/1.3 var(--text);cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.add:hover{text-decoration-thickness:2px}
+.go{display:grid;place-items:center;width:clamp(112px,9.500vw,140px);aspect-ratio:1;border-radius:50%;font-size:clamp(34px,2.600vw,40px);font-weight:400;text-decoration:none}
 #life .go{background:var(--life-btn);color:var(--life-btn-ink)}
 #games .go{background:var(--games-btn);color:var(--games-btn-ink)}
 @media(max-width:1000px) and (min-width:761px){.body{grid-template-columns:1fr}.phone{order:-1;width:170px;margin-top:-80px}.text{padding-top:0}}
@@ -107,7 +110,7 @@ h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
         <h3>Brighton Weekend</h3>
         <p class="sum">What’s on in Brighton and Hove, and who’s coming.</p>
         <p>Gigs, comedy, club nights, festivals and theatre from venues across the city. Mark what you fancy, see what your friends are up for, and book tickets from the app.</p>
-        <a class="go" href="https://brightonweekend.co.uk" aria-label="Open Brighton Weekend">Open</a>
+        <div class="acts"><a class="go" href="https://brightonweekend.co.uk" aria-label="Open Brighton Weekend">Open</a><button class="add" type="button" data-app="Brighton Weekend" data-url="https://brightonweekend.co.uk">Add to your phone</button></div>
       </div><div class="phone" data-shots="bw"><img src="img/bw-app.jpg" alt="Brighton Weekend’s festivals page, with headliners and ticket links" width="560" height="1212"></div></div>
     </article>
     <article>
@@ -116,7 +119,7 @@ h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
         <h3>Small Steps</h3>
         <p class="sum">Stretching and meditation in five to ten minutes.</p>
         <p>Pick a part of the body and a length, and it builds the routine. There are warm-ups for runners, breathing sessions, and side quests to try out in the real world.</p>
-        <a class="go" href="https://brightonspindoctor.github.io/SmallSteps/" aria-label="Open Small Steps">Open</a>
+        <div class="acts"><a class="go" href="https://brightonspindoctor.github.io/SmallSteps/" aria-label="Open Small Steps">Open</a><button class="add" type="button" data-app="Small Steps" data-url="https://brightonspindoctor.github.io/SmallSteps/">Add to your phone</button></div>
       </div><div class="phone" data-shots="ss"><img src="img/ss-app.jpg" alt="Small Steps at sunset, with a week of sessions ticked off" width="560" height="1212"></div></div>
     </article>
   </section>
@@ -128,7 +131,7 @@ h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
         <h3>Crown &amp; Chaos</h3>
         <p class="sum">Heroes of folklore battle it out in a trading card game.</p>
         <p>A card battler with dozens of heroes, from St George to Baba Yaga. Protect your Crown and take theirs. Cards are earned by playing.</p>
-        <a class="go" href="https://brightonspindoctor.github.io/crown-and-chaos/" aria-label="Play Crown &amp; Chaos">Play</a>
+        <div class="acts"><a class="go" href="https://brightonspindoctor.github.io/crown-and-chaos/" aria-label="Play Crown &amp; Chaos">Play</a><button class="add" type="button" data-app="Crown &amp; Chaos" data-url="https://brightonspindoctor.github.io/crown-and-chaos/">Add to your phone</button></div>
       </div><div class="phone" data-shots="cc"><img src="img/cc-app.jpg" alt="The St George card in Crown &amp; Chaos, illustrated with Raphael’s painting" width="560" height="1212"></div></div>
     </article>
     <article>
@@ -137,7 +140,7 @@ h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
         <h3>Tycoon</h3>
         <p class="sum">Industry. Influence. Plausible deniability.</p>
         <p>A satirical solo deckbuilder. Run an oil company from the 1860s to today, stay in charge, and skim what you dare into your own fortune. Corruption pays, but can you defeat the truth?</p>
-        <a class="go" href="https://brightonspindoctor.github.io/Tycoon/" aria-label="Play Tycoon">Play</a>
+        <div class="acts"><a class="go" href="https://brightonspindoctor.github.io/Tycoon/" aria-label="Play Tycoon">Play</a><button class="add" type="button" data-app="Tycoon" data-url="https://brightonspindoctor.github.io/Tycoon/">Add to your phone</button></div>
       </div><div class="phone" data-shots="ty"><img src="img/ty-app.jpg" alt="Tycoon in 1976, with five oil rigs and a spill to cover up" width="560" height="1212"></div></div>
     </article>
   </section>
@@ -187,6 +190,56 @@ h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
     </details>
   </div>
 </section>
+
+<style>
+.quiz{background:#000;color:#fff;padding:clamp(48px,6vw,88px) clamp(20px,3.4vw,60px)}
+.quiz>div{max-width:720px;margin:0 auto}
+.quiz h2{font-size:calc(clamp(40px,4.400vw,60px)*var(--k))}
+.quiz h2+p{margin-top:8px;opacity:.85}
+.qcount{margin-top:32px;font-size:15px;opacity:.75}
+.qtext{margin-top:6px;font-size:clamp(21px,2.200vw,26px);font-weight:500;line-height:1.3}
+.qopts{display:grid;gap:10px;margin-top:20px}
+.qopts button,.qnext{min-height:52px;padding:12px 18px;border:2px solid #fff;border-radius:14px;background:none;color:#fff;font:500 17px/1.3 var(--text);text-align:start;cursor:pointer}
+.qopts button:hover:enabled{background:#ffffff1a}
+.qopts button.right{background:#1437ff;border-color:#1437ff}
+.qopts button.wrong{border-color:#ff5a5a;color:#ffb3b3;text-decoration:line-through}
+.qopts button:disabled{cursor:default}
+.qnote{min-height:1.5em;margin-top:14px}
+.qnext{display:inline-flex;align-items:center;margin-top:10px;background:#fff;color:#000;border-color:#fff;border-radius:99px;font-weight:700}
+.qnext:hover{background:#dfe4ff}
+.qscore{margin-top:28px;font:400 calc(clamp(44px,5vw,64px)*var(--k))/1.2 var(--head);-webkit-text-stroke:.018em currentColor}
+#add-dlg{width:min(92vw,480px);padding:28px;border:0;border-radius:20px;background:#fff;color:#000}
+#add-dlg::backdrop{background:#000a}
+#add-dlg h2{font-size:calc(34px*var(--k));line-height:1.2}
+#add-dlg h3{margin-top:20px;font:700 16px/1.3 var(--text)}
+#add-dlg ol{margin:6px 0 0;padding-inline-start:1.300em}
+#add-dlg li+li{margin-top:2px}
+#add-dlg .on{order:-1}
+#add-dlg .ways{display:flex;flex-direction:column}
+#add-dlg .ways div:not(.on) h3{opacity:.75}
+#add-dlg .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+#add-dlg .row a,#add-dlg .row button{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font:700 16px/1 var(--text);text-decoration:none;cursor:pointer}
+#add-dlg .row a{background:#1437ff;color:#fff}
+#add-dlg .row button{border:2px solid #000;background:#fff;color:#000}
+</style>
+<section class="quiz" id="quiz" aria-labelledby="quiz-h">
+  <div>
+    <h2 id="quiz-h">Quiz</h2>
+    <p>Five questions about this page. You get a new set each time.</p>
+    <div id="qbox" aria-live="polite"></div>
+  </div>
+</section>
+
+<dialog id="add-dlg" aria-labelledby="add-h">
+  <h2 id="add-h"></h2>
+  <p style="margin-top:8px">Open it, then add it to your home screen. It works like any other app, with no app store needed.</p>
+  <div class="ways">
+    <div data-os="ios"><h3>iPhone or iPad</h3><ol><li>Open it in Safari.</li><li>Tap the Share button.</li><li>Choose Add to Home Screen.</li></ol></div>
+    <div data-os="android"><h3>Android</h3><ol><li>Open it in Chrome.</li><li>Tap the ⋮ menu.</li><li>Choose Install app or Add to Home screen.</li></ol></div>
+    <div data-os="desktop"><h3>Computer</h3><ol><li>Open it in Chrome or Edge.</li><li>Click the install icon at the right of the address bar.</li></ol></div>
+  </div>
+  <div class="row"><a id="add-go" href="#"></a><button type="button" id="add-close">Close</button></div>
+</dialog>
 
 <style>
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding:40px clamp(20px,3.4vw,60px) 48px}
@@ -331,6 +384,81 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
       const seen=new IntersectionObserver(([e])=>e.isIntersecting?start(true):stop(),{threshold:.7}); seen.observe(phone);
     }
   }
+}
+</script>
+<script>
+// "Add to your phone": short steps for the visitor's device, then a link to the app
+{
+  const dlg=document.getElementById('add-dlg'), go=document.getElementById('add-go'), ua=navigator.userAgent;
+  const os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'desktop';
+  dlg.querySelector(`[data-os=${os}]`).classList.add('on');
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.add'); if(!b)return;
+    const name=b.dataset.app.replace(/&amp;/g,'&');
+    document.getElementById('add-h').textContent=`Add ${name} to your phone`;
+    go.href=b.dataset.url; go.textContent=`Open ${name}`;
+    dlg.showModal();
+  });
+  document.getElementById('add-close').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+// Quiz: one question about the PhD thesis plus four others, picked at random each time
+{
+  const THESIS=[
+    ['What was Jonny’s PhD thesis about?','Uncertainty in medical education',['Games in medical education','Climate change and inhalers','Anaesthesia for surgeons']],
+    ['Which medical school was Jonny’s PhD thesis written for?','Brighton and Sussex Medical School',['University of Bristol','University of Oxford','King’s College London']],
+    ['In which year did Jonny finish his PhD thesis?','2023',['2013','2018','2020']],
+  ];
+  const OTHERS=[
+    ['Which city is Brighton Weekend all about?','Brighton and Hove',['Bristol','London','Oxford']],
+    ['What can you do in Brighton Weekend?','See what’s on and who’s going',['Track your runs','Order a takeaway','Book a doctor']],
+    ['What does Small Steps help you do?','Stretch and meditate',['Learn a language','Save money','Plan a holiday']],
+    ['How long is a Small Steps routine?','Five to ten minutes',['One minute','Half an hour','An hour']],
+    ['What is Tycoon’s tagline?','Industry. Influence. Plausible deniability.',['Make the most of yours.','Protect your Crown.','One step at a time.']],
+    ['What kind of company do you run in Tycoon?','An oil company',['A bakery','A football club','A film studio']],
+    ['In Tycoon, what is the final thing you have to defeat?','The truth',['A dragon','The tax office','A rival chef']],
+    ['Where do the heroes in Crown & Chaos come from?','Folklore',['Superhero comics','Football','Greek salads']],
+    ['Which of these is a hero in Crown & Chaos?','Baba Yaga',['Sherlock Holmes','Mary Poppins','Captain Ahab']],
+    ['In Crown & Chaos, how do you get new cards?','By playing',['By paying real money','By posting letters','By walking 10,000 steps']],
+    ['What did Jonny do before working in health tech?','He was a doctor',['He was a chef','He was a pilot','He was a lawyer']],
+    ['Which branch of this page is Tycoon on?','Games',['Life','Publications','Neither']],
+    ['What happens to the letters near your cursor on this page?','They get pulled into a black hole',['They turn upside down','They change colour','They play a sound']],
+    ['What did Jonny’s 2020 inhaler paper look at?','Climate change in healthcare',['Asthma in athletes','Inhaler prices','Smoking in films']],
+    ['What is CAPSULE, from one of Jonny’s papers?','A case-based learning app',['A space mission','A vitamin pill','A coffee machine']],
+    ['What is the earliest year in Jonny’s publications list?','2013',['2005','2017','2020']],
+  ];
+  const box=document.getElementById('qbox');
+  const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+  let qs=[], at=0, score=0;
+  const start=()=>{
+    const pick=shuffle(OTHERS).slice(0,4).concat([shuffle(THESIS)[0]]);
+    qs=shuffle(pick).map(([q,right,wrong])=>({q,right,opts:shuffle([right,...wrong])}));
+    at=0; score=0; show();
+  };
+  const show=()=>{
+    box.replaceChildren();
+    if(at===qs.length){
+      box.append(el('p','qscore',`${score} out of 5`), el('p','qnote',score===5?'Full marks. You read every word.':score>=3?'Not bad at all.':'Have another look round the page and try again.'));
+      const again=el('button','qnext','New quiz'); again.type='button'; again.onclick=()=>{start();box.querySelector('button')?.focus()}; box.append(again); return;
+    }
+    const {q,right,opts}=qs[at];
+    box.append(el('p','qcount',`Question ${at+1} of 5`), el('p','qtext',q));
+    const list=el('div','qopts'), note=el('p','qnote');
+    for(const o of opts){
+      const b=el('button',null,o); b.type='button';
+      b.onclick=()=>{
+        list.querySelectorAll('button').forEach(x=>{x.disabled=true; if(x.textContent===right)x.classList.add('right')});
+        if(o===right){score++;note.textContent='Correct.'} else {b.classList.add('wrong');note.textContent=`Not quite. The answer is “${right.replace(/\.$/,'')}”.`}
+        const next=el('button','qnext',at===4?'See your score':'Next question'); next.type='button';
+        next.onclick=()=>{at++;show();box.querySelector('button')?.focus()};
+        box.append(next); next.focus();
+      };
+      list.append(b);
+    }
+    box.append(list,note);
+  };
+  start();
 }
 </script>
 </body>
