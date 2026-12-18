@@ -205,6 +205,15 @@ h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
 .qopts button.wrong{border-color:#ff5a5a;color:#ffb3b3;text-decoration:line-through}
 .qopts button:disabled{cursor:default}
 .qnote{min-height:1.5em;margin-top:14px}
+.qpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;max-width:560px}
+.pic{position:relative;padding:0;border:3px solid #444;border-radius:14px;overflow:hidden;background:#222;cursor:pointer;aspect-ratio:1}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px #1437ff}
+.pic[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#fff;color:#1437ff;display:grid;place-items:center;font-weight:800}
+.pic.right{border-color:#1437ff;box-shadow:0 0 0 3px #1437ff}
+.pic.wrong{border-color:#ff5a5a;box-shadow:none}
+.pic:disabled{cursor:default}
+.qcredit{margin-top:18px;font-size:13px;opacity:.6}
 .qnext{display:inline-flex;align-items:center;margin-top:10px;background:#fff;color:#000;border-color:#fff;border-radius:99px;font-weight:700}
 .qnext:hover{background:#dfe4ff}
 .qscore{margin-top:28px;font:400 calc(clamp(44px,5vw,64px)*var(--k))/1.2 var(--head);-webkit-text-stroke:.018em currentColor}
@@ -225,7 +234,7 @@ h3{font-size:calc(clamp(32px,3.5vw,52px)*var(--k))}
 <section class="quiz" id="quiz" aria-labelledby="quiz-h">
   <div>
     <h2 id="quiz-h">Quiz</h2>
-    <p>Five questions about this page. You get a new set each time.</p>
+    <p>A few questions about this page. You get a new set each time.</p>
     <div id="qbox" aria-live="polite"></div>
   </div>
 </section>
@@ -427,6 +436,10 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     ['What is CAPSULE, from one of Jonny’s papers?','A case-based learning app',['A space mission','A vitamin pill','A coffee machine']],
     ['What is the earliest year in Jonny’s publications list?','2013',['2005','2017','2020']],
   ];
+  // Picture question: Jonny's own photos (img/me/) among decoys. It is skipped until ME has photos in it.
+  const ME=[];
+  const UNSPLASH='1608680674308-0563a7693047,1656005947213-830f20b877b8,1605043269924-32c9b0226efe,1669309935770-f9eb944c6fd6,1512485694743-9c9538b4e6e0,1450133064473-71024230f91b,1623297990356-3a644b1b15d9,1561426492-15d1251583c4,1500648767791-00dcc994a43e,1770058428099-f2d64ab34006,1764546373114-2d7a87221733,1758335068076-7564a9ada09f,1590086782792-42dd2350140d,1506794778202-cad84cf45f1d,1560250097-0b93528c311a,1587397845856-e6cf49176c70,1507003211169-0a1dd7228f2d,1528892952291-009c663ce843,1539571696357-5a69c17a67c6,1531891437562-4301cf35b7e4'.split(',').map(id=>`https://images.unsplash.com/photo-${id}?w=360&h=360&fit=crop&crop=faces&q=70&auto=format`);
+  const ART=['perseus','the-huntsman','van-helsing','odysseus','ty-baron','ty-clawback','ty-commission','ty-muckraker','ty-rivals','ty-proxyFight','ty-briberyScandal','ty-speculator','ty-inspector'].map(n=>`img/decoys/${n}.jpg`);
   const box=document.getElementById('qbox');
   const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
   const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -435,29 +448,55 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     // four random questions, then the PhD thesis question always last
     const pick=shuffle(OTHERS).slice(0,4).concat([shuffle(THESIS)[0]]);
     qs=pick.map(([q,right,wrong])=>({q,right,opts:shuffle([right,...wrong])}));
+    if(ME.length){ // three photo decoys and one piece of game art, then two of Jonny's photos
+      const me=shuffle(ME).slice(0,2), tiles=shuffle([...me,...shuffle(UNSPLASH).slice(0,3),shuffle(ART)[0]]);
+      qs.unshift({pics:tiles,me});
+    }
     at=0; score=0; show();
   };
   const show=()=>{
     box.replaceChildren();
     if(at===qs.length){
-      box.append(el('p','qscore',`${score} out of 5`), el('p','qnote',score===5?'Full marks. You read every word.':score>=3?'Not bad at all.':'Have another look round the page and try again.'));
+      box.append(el('p','qscore',`${score} out of ${qs.length}`), el('p','qnote',score===qs.length?'Full marks. You read every word.':score>=3?'Not bad at all.':'Have another look round the page and try again.'));
       const again=el('button','qnext','New quiz'); again.type='button'; again.onclick=()=>{start();box.querySelector('button')?.focus()}; box.append(again); return;
     }
+    const n=qs.length;
+    if(qs[at].pics){showPics(n);return}
     const {q,right,opts}=qs[at];
-    box.append(el('p','qcount',`Question ${at+1} of 5`), el('p','qtext',q));
+    box.append(el('p','qcount',`Question ${at+1} of ${n}`), el('p','qtext',q));
     const list=el('div','qopts'), note=el('p','qnote');
     for(const o of opts){
       const b=el('button',null,o); b.type='button';
       b.onclick=()=>{
         list.querySelectorAll('button').forEach(x=>{x.disabled=true; if(x.textContent===right)x.classList.add('right')});
         if(o===right){score++;note.textContent='Correct.'} else {b.classList.add('wrong');note.textContent=`Not quite. The answer is “${right.replace(/\.$/,'')}”.`}
-        const next=el('button','qnext',at===4?'See your score':'Next question'); next.type='button';
+        const next=el('button','qnext',at===n-1?'See your score':'Next question'); next.type='button';
         next.onclick=()=>{at++;show();box.querySelector('button')?.focus()};
         box.append(next); next.focus();
       };
       list.append(b);
     }
     box.append(list,note);
+  };
+  const showPics=n=>{
+    const {pics,me}=qs[at];
+    box.append(el('p','qcount',`Question ${at+1} of ${n}`), el('p','qtext','Tap all the pictures of Jonny Sadler.'));
+    const grid=el('div','qpics'), note=el('p','qnote'), check=el('button','qnext','Check'); check.type='button';
+    pics.forEach((src,i)=>{
+      const b=el('button','pic'); b.type='button'; b.setAttribute('aria-pressed','false');
+      const im=el('img'); im.src=src; im.alt=`Picture ${i+1}`; im.loading='lazy'; im.width=im.height=360; b.append(im);
+      b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+      b.dataset.me=me.includes(src); grid.append(b);
+    });
+    check.onclick=()=>{
+      const bs=[...grid.children], ok=bs.every(b=>(b.getAttribute('aria-pressed')==='true')===(b.dataset.me==='true'));
+      bs.forEach(b=>{b.disabled=true; if(b.dataset.me==='true')b.classList.add('right'); else if(b.getAttribute('aria-pressed')==='true')b.classList.add('wrong')});
+      if(ok){score++;note.textContent='Correct. That’s him.'} else note.textContent='Not quite. The ones outlined in blue are Jonny.';
+      check.remove();
+      const next=el('button','qnext','Next question'); next.type='button'; next.onclick=()=>{at++;show();box.querySelector('button')?.focus()};
+      note.after(next); next.focus();
+    };
+    box.append(grid,note,check,el('p','qcredit','Decoy photos from Unsplash. Artwork from Tycoon and Crown & Chaos.'));
   };
   start();
 }
